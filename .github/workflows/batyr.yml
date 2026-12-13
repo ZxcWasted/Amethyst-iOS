@@ -1,0 +1,46 @@
+name: Batyr Launcher (iOS)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - name: Скачать код
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Java 8 для сборки JavaApp
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: '8'
+
+      - name: Инструменты сборки
+        run: |
+          brew update >/dev/null || true
+          brew install ldid make coreutils cmake || true
+          cmake --version | head -1
+          xcodebuild -version
+
+      - name: Сборка
+        run: |
+          export PATH="$(brew --prefix make)/libexec/gnubin:$(brew --prefix coreutils)/libexec/gnubin:$PATH"
+          make -j"$(sysctl -n hw.ncpu)" package PLATFORM=2 BOOTJDK="$JAVA_HOME/bin"
+
+      - name: Переименовать в Batyr Launcher
+        run: |
+          cd artifacts
+          for f in org.angelauramc.amethyst-*-ios.ipa; do mv "$f" "BatyrLauncher-ios.ipa"; done
+          ls -lah
+
+      - name: Выложить .ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: BatyrLauncher-ios
+          path: artifacts/BatyrLauncher-ios.ipa
+          if-no-files-found: error
