@@ -161,7 +161,31 @@ public final class Tools {
                 strList.add(arg);
             }
         }
+        addAutoJoinArgs(strList);
         return strList.toArray(new String[0]);
+    }
+
+    // Batyr Launcher: сразу заходим на сервер из настроек.
+    // 1.20+ понимает --quickPlayMultiplayer, старые версии — --server/--port.
+    // Незнакомые аргументы Minecraft просто игнорирует, поэтому передаём оба варианта.
+    private static void addAutoJoinArgs(List<String> args) {
+        String server = System.getProperty("batyr.server");
+        if (server == null) return;
+        server = server.trim();
+        if (server.isEmpty()) return;
+        String host = server;
+        String port = "25565";
+        int colon = server.lastIndexOf(':');
+        if (colon > 0 && colon < server.length() - 1) {
+            host = server.substring(0, colon);
+            port = server.substring(colon + 1);
+        }
+        args.add("--quickPlayMultiplayer");
+        args.add(host + ":" + port);
+        args.add("--server");
+        args.add(host);
+        args.add("--port");
+        args.add(port);
     }
 
     public static String artifactToPath(DependentLibrary library) {

@@ -16,6 +16,8 @@ extern UIWindow *mainWindow;
     self.window = [[UIWindow alloc] initWithWindowScene:windowScene];
     self.window.frame = windowScene.coordinateSpace.bounds;
     mainWindow = self.window;
+    // Batyr Launcher: зелёный акцентный цвет для всего интерфейса
+    self.window.tintColor = [UIColor colorWithRed:63/255.0 green:185/255.0 blue:80/255.0 alpha:1.0];
     launchInitialViewController(self.window);
     [self.window makeKeyAndVisible];
 }

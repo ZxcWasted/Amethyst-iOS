@@ -332,6 +332,12 @@
                 @"type": self.typeTextField,
                 @"enableCondition": whenNotInGame
             },
+            @{@"key": @"server_address",
+                @"hasDetail": @YES,
+                @"icon": @"server.rack",
+                @"type": self.typeTextField,
+                @"enableCondition": whenNotInGame
+            },
             @{@"key": @"env_variables",
                 @"hasDetail": @YES,
                 @"icon": @"terminal",

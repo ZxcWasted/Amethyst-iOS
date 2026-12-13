@@ -71,6 +71,17 @@ void init_loadCustomEnv() {
 }
 
 void init_loadCustomJvmFlags(int* argc, const char** argv) {
+    // Batyr Launcher: адрес сервера для автоподключения
+    NSString *server = getPrefObject(@"java.server_address");
+    if ([server isKindOfClass:NSString.class]) {
+        server = [server stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceCharacterSet];
+        if (server.length > 0) {
+            ++*argc;
+            argv[*argc] = [@"-Dbatyr.server=" stringByAppendingString:server].UTF8String;
+            NSLog(@"[JavaLauncher] Auto-join server: %@", server);
+        }
+    }
+
     NSString *jvmargs = [PLProfiles resolveKeyForCurrentProfile:@"javaArgs"];
     if (jvmargs == nil) return;
     // Make the separator happy

@@ -246,6 +246,8 @@
 
 "preference.title.java_args" = "JVM Launch arguments";
 "preference.detail.java_args" = "Pass arguments to Java when launching Minecraft. Be careful, this can make the game crash if modified incorrectly.";
+"preference.title.server_address" = "My server";
+"preference.detail.server_address" = "Server address (ip:port). If set, the game joins this server right after loading. Leave empty to open the main menu.";
 "preference.placeholder.java_args" = "Specify arguments...";
 "preference.title.env_variables" = "Environment variables";
 "preference.detail.env_variables" = "Set custom environment variables when launching Minecraft. Be careful, this can make the game crash if modified incorrectly.";

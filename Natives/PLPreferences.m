@@ -59,6 +59,7 @@
                 @"21": @"internal"
             }.mutableCopy,
             @"java_args": @"",
+            @"server_address": @"",
             @"env_variables": @"",
             @"auto_ram": @(!getEntitlementValue(@"com.apple.private.memorystatus")),
             @"allocated_memory": [NSNumber numberWithFloat:roundf((NSProcessInfo.processInfo.physicalMemory / 1048576) * 0.25)]
