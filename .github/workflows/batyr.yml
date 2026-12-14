@@ -5,7 +5,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-lastest
+    runs-on: macos-latest
     timeout-minutes: 120
     steps:
       - name: Скачать код
